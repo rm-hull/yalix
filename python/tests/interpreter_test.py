@@ -224,19 +224,19 @@ class BuiltinsTest(unittest.TestCase):
         self.assertNotEqual(hash(s1), hash('fred'))
         self.assertNotEqual(hash(s2), hash('fred'))
         self.assertNotEqual(hash(s2), hash('jim'))
-        self.assertEquals(2, len(set([s1, s2, s3])))
+        self.assertEqual(2, len(set([s1, s2, s3])))
 
     def test_quote_atom(self):
         env = make_env()
         q = Quote(Atom(5)).eval(env)
         self.assertIsInstance(q, int)
-        self.assertEquals(5, q)
+        self.assertEqual(5, q)
 
     def test_quote_symbol(self):
         env = make_env()
         q = Quote(Symbol('toil')).eval(env)
         self.assertIsInstance(q, Symbol)
-        self.assertEquals('toil', q.name)
+        self.assertEqual('toil', q.name)
 
     def test_quote_empty_sexpr(self):
         env = make_env()
@@ -258,7 +258,7 @@ class BuiltinsTest(unittest.TestCase):
         env = make_env()
         value = Let(List(Symbol('a'), Atom(5)),
                     List(Symbol('+'), Symbol('a'), Atom(7))).eval(env)
-        self.assertEquals(12, value)
+        self.assertEqual(12, value)
 
     def test_delay(self):
         env = make_env()
@@ -294,10 +294,10 @@ class BuiltinsTest(unittest.TestCase):
 
         # (factorial 10)
         value1 = List(Symbol('factorial1'), Atom(10)).eval(env)
-        self.assertEquals(3628800, value1)
+        self.assertEqual(3628800, value1)
 
         value2 = List(Symbol('factorial2'), Atom(10)).eval(env)
-        self.assertEquals(3628800, value2)
+        self.assertEqual(3628800, value2)
 
     def test_define_too_many_args(self):
         env = make_env()
@@ -333,7 +333,7 @@ class BuiltinsTest(unittest.TestCase):
         u1 = Unbound()
         u2 = Unbound()
         self.assertEqual(hash(u1), hash(u2))
-        self.assertEquals(1, len(set([u1, u2])))
+        self.assertEqual(1, len(set([u1, u2])))
 
     def test_set_PLING_unbound(self):
         env = make_env()
@@ -350,12 +350,12 @@ class BuiltinsTest(unittest.TestCase):
         value = Let(List(Symbol('froobe'), Atom(43)),
                     Set_PLING(Symbol('froobe'), Atom(91)),
                     List(Symbol('+'), Symbol('froobe'), Atom(11))).eval(env)
-        self.assertEquals(102, value)
+        self.assertEqual(102, value)
 
     def test_special_form_eval(self):
         env = make_env()
         sf = SpecialForm('quote')
-        self.assertEquals(sf, sf.eval(env))
+        self.assertEqual(sf, sf.eval(env))
 
     def test_special_form_apply(self):
         env = make_env()
@@ -363,7 +363,7 @@ class BuiltinsTest(unittest.TestCase):
         caller = Caller("unused", symbol)
         sf = SpecialForm('quote')
         value = sf.apply(env, caller)
-        self.assertEquals(value, symbol)
+        self.assertEqual(value, symbol)
 
     def test_realize_simple_list(self):
         env = make_env()

@@ -36,17 +36,23 @@ developer under feature branches.
 
 ### Downloading and running a REPL
 
-Go to a command line, ensure you have a working python installation, and
+Go to a command line, ensure you have a working Python installation and
+[install uv](https://docs.astral.sh/uv/getting-started/installation/), then run:
 
 ```console
 $ git clone https://github.com/rm-hull/yalix.git
 $ cd yalix/python
-$ pipenv install
-$ pipenv install -d
-$ pipenv shell
-$ python main.py
+$ uv sync
+$ uv run python main.py
 ```
-and the REPL should hopefully present:
+`uv sync` creates a virtual environment and installs the runtime and development
+dependencies. To run the test suite:
+
+```console
+$ uv run python -m unittest discover -s tests -p '*_test.py'
+```
+
+The REPL should hopefully present:
 
     Creating initial environment ... DONE
     Loading library: core ... DONE
@@ -56,7 +62,7 @@ and the REPL should hopefully present:
     Loading library: repr ... DONE
     Loading library: test ... DONE
     Reading history ... DONE
-    Yalix [0.0.1] on Python 3.9.13 (main, May 24 2022, 21:13:51) 
+    Yalix [0.0.1] on Python 3.14.0
     [Clang 13.1.6 (clang-1316.0.21.2)] darwin
     Type "help", "copyright", "credits" or "license" for more information.
     In [1]: 

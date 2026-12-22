@@ -83,20 +83,20 @@ class GlobalsTest(unittest.TestCase):
         self.assertTrue(glob.pair_QUESTION((1, 2)))
 
     def test_car(self):
-        self.assertEquals(None, glob.car(None))
-        self.assertEquals(1, glob.car((1, 2)))
+        self.assertEqual(None, glob.car(None))
+        self.assertEqual(1, glob.car((1, 2)))
         with self.assertRaises(EvaluationError) as cm:
             glob.car(43)
-        self.assertEquals("Cannot car on non-cons cell: '43'",
-                          cm.exception.message)
+        self.assertEqual("Cannot car on non-cons cell: '43'",
+                         cm.exception.message)
 
     def test_cdr(self):
-        self.assertEquals(None, glob.cdr(None))
-        self.assertEquals(2, glob.cdr((1, 2)))
+        self.assertEqual(None, glob.cdr(None))
+        self.assertEqual(2, glob.cdr((1, 2)))
         with self.assertRaises(EvaluationError) as cm:
             glob.cdr(43)
-        self.assertEquals("Cannot cdr on non-cons cell: '43'",
-                          cm.exception.message)
+        self.assertEqual("Cannot cdr on non-cons cell: '43'",
+                         cm.exception.message)
 
 
 if __name__ == '__main__':

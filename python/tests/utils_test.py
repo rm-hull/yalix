@@ -29,7 +29,7 @@ class UtilsTest(unittest.TestCase):
         if output != sample_code:
             # Pygments in action
             m = hashlib.sha224(output.encode('utf-8'))
-            self.assertEquals(
+            self.assertEqual(
                 'a1d31477532d54019ac8ef9289a450faaf6127ad3e5246aef3b9353d', m.hexdigest())
 
     def test_balance_empty(self):
